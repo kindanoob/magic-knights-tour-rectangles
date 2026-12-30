@@ -14,7 +14,7 @@ Here is a closed magic tour on 6 × 28. Every row adds up to 2366 and every colu
 
 ![A closed magic knight's tour on 6 x 28](pictures/closed-6x28.png)
 
-**[Read the proofs: PROOF.md](PROOF.md)**
+**[Read the proofs: PROOF.md](PROOF.md)** · **[Both theorems in Lean 4](lean/README.md)**
 
 ## Where the questions come from
 
@@ -36,17 +36,18 @@ What I did not find anywhere else: a complete proof of Theorem 1, a closed magic
 - `prove.py` checks the 56 facts about the pieces used for Theorem 1, and `prove_closed.py` the facts behind the repeating rule of Theorem 2 and the two closed 10 × 12 tours. The step from these facts to all boards is the written proof in `PROOF.md`.
 - `build.py --all` and `build.py --closed --all` build the tours, check each one, and compare the list of possible boards with the theorems. This was run for all 917 boards of Theorem 1 with both sides up to 100, and for closed tours up to 6 × 400. `check.py` is a separate checker.
 - The boards 4 × 6 to 4 × 16, 6 × 8, and 6 × 12 (closed) are excluded by full computer searches, each by at least two different programs (for 6 × 12 the two programs cut the board in the same way, so they are not independent in their plan). The programs are in `search/`, and `SEARCHES.md` explains why they cannot miss a tour and lists the runs. The programs stop if a list of ends is missing or damaged.
-- **There is no Lean proof, and no mathematician has reviewed this work yet.**
+- **Both theorems are proved in Lean 4**, in the folder [`lean`](lean/README.md). The outcome of three finite searches (4 × 4 to 4 × 16, 6 × 8, and closed tours on 6 × 12) comes from compiled programs run by Lean (`native_decide`). Lean's kernel checks everything else, also that these searches cannot miss a tour. The Python and C++ programs, the closed 10 × 12 tours and the texts are not checked by Lean.
+- **No mathematician has reviewed this work yet.**
 
 ## How AI was used
 
 This work was developed under my direction with extensive assistance from Claude (Anthropic) and OpenAI Codex.
 
-- **Claude:** the pieces and the proof of Theorem 1, the searches on 4 × *n* and 6 × 8, the program that makes closed tours longer and the closed 6 × 24 tour, the second full search on 6 × 12, checking what Codex found, the Python programs, the pictures, and drafting the texts. After version 1.0.0 was published, Claude reviewed the repository in a separate session. It found no mistake in the mathematics, and its remarks on credit, wording and small program matters led to version 1.0.1. Claude is one of the two systems that made this work, so this was not an outside review.
+- **Claude:** the pieces and the proof of Theorem 1, the searches on 4 × *n* and 6 × 8, the program that makes closed tours longer and the closed 6 × 24 tour, the second full search on 6 × 12, checking what Codex found, the Python programs, the pictures, the Lean proof of both theorems (version 1.1), and drafting the texts. After version 1.0.0 was published, Claude reviewed the repository in a separate session. It found no mistake in the mathematics, and its remarks on credit, wording and small program matters led to version 1.0.1. Claude is one of the two systems that made this work, so this was not an outside review.
 - **OpenAI Codex:** the closed 6 × 28 tour, found with Claude's program, the rule that repeats for ever and its proof (Theorem 2), the first full search on 6 × 12, further searches on 6 × 8 and 4 × *n*, and the two closed 10 × 12 tours. Codex also went through a draft of this repository: it found gaps in the written proof of Theorem 1, two programming errors that did not change any result, and missing credits, and it drafted most of the arguments in `SEARCHES.md`. In a second review of the corrected version it found a wrong sentence in Lemma 2, programs that did not notice wrong or incomplete input, and three more missing credits, and it repeated many of the searches. Claude checked the findings of both Codex reviews, made the corrections, and ran the searches again, those for 6 × 12 after the second review only in part (see `SEARCHES.md`, section 5).
 - **Me:** I set the goal, chose the question about all rectangles, gave the question about closed tours to Codex, had each of the two systems check the work of the other, and searched the forum knighttours.createaforum.com, which neither of them could open.
 
-I read the statements of the two theorems and the proofs, ran `check.py` and looked through the code. I did not verify every step of the proofs myself. I take full responsibility for this repository. The programs `prove.py`, `prove_closed.py`, `build.py` and `check.py` check the facts and the tours described above. They do not check the arguments in words in `PROOF.md` and `SEARCHES.md`, the wording of the texts, or whether the results are new.
+I read the statements of the two theorems and the proofs, ran `check.py` and looked through the code. I did not verify every step of the proofs myself. I take full responsibility for this repository. The programs `prove.py`, `prove_closed.py`, `build.py` and `check.py` check the facts and the tours described above. The Lean proof (`lake build` in `lean/`) checks the two theorems as they are stated in `lean/MagicTours/Theorem1.lean` and `lean/MagicTours/Main.lean`, with the three searches run as compiled programs. Nothing here checks the texts themselves (the arguments in `PROOF.md` and `SEARCHES.md` are in words, and the Lean proof is separate from them) or whether the results are new.
 
 ## Check it yourself
 
@@ -69,6 +70,8 @@ python build.py 14 20
 python build.py --closed 40
 ```
 
+The Lean proof is checked with `lake build` in the folder `lean`. This takes about two hours on 4 cores; see [`lean/README.md`](lean/README.md).
+
 The full searches are C++ programs. How to run them, and how long they take, is written in the README files in `search/`.
 
 ## Files
@@ -84,6 +87,7 @@ The full searches are C++ programs. How to run them, and how long they take, is 
 | `search/small-boards/` | Full searches on 4 × *n* and 6 × 8 |
 | `search/6x12-codex/`, `search/6x12-claude/` | The two full searches on 6 × 12 |
 | `search/longer-6xn/` | The program that found the 6 × 24 and 6 × 28 tours |
+| `lean/` | The proof of both theorems in Lean 4 |
 | `LICENSE` | Apache 2.0 |
 
 Author: Evgenii Pavlov

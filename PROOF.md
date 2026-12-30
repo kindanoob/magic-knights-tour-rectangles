@@ -10,7 +10,9 @@ A knight visits every cell of an *m* × *n* board exactly once (*m* rows, *n* co
 
 **Theorem 2.** A closed magic knight's tour on 6 × *n* exists exactly when *n* is divisible by 4 and *n* ≥ 16.
 
-**What rests on a computer.** Eight boards are excluded by full computer searches: 4 × 6, 4 × 8, 4 × 10, 4 × 12, 4 × 14, 4 × 16 and 6 × 8 for magic tours (section 2), and 6 × 12 for closed ones (section 8). [`SEARCHES.md`](SEARCHES.md) proves that these searches cannot miss a tour. The programs `prove.py` and `prove_closed.py` check finite lists of facts about the pieces that are used in sections 4 to 7. Everything else is proved here in words. There is no Lean proof.
+**What rests on a computer.** Eight boards are excluded by full computer searches: 4 × 6, 4 × 8, 4 × 10, 4 × 12, 4 × 14, 4 × 16 and 6 × 8 for magic tours (section 2), and 6 × 12 for closed ones (section 8). [`SEARCHES.md`](SEARCHES.md) proves that these searches cannot miss a tour. The programs `prove.py` and `prove_closed.py` check finite lists of facts about the pieces that are used in sections 4 to 7. Everything else is proved here in words.
+
+**In Lean.** Both theorems are also proved in Lean 4, in the folder [`lean`](lean/README.md), with searches of its own for the eight boards and for 4 × 4. Lean's kernel checks the proof that these searches cannot miss a tour. Their outcome comes from compiled programs.
 
 **Turning a board** always means exchanging rows and columns: the cell (*r*, *c*) goes to (*c*, *r*). This keeps knight's moves and magic tours.
 

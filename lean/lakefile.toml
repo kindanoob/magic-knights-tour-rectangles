@@ -1,0 +1,11 @@
+name = "MagicKnight"
+defaultTargets = ["MagicKnight", "MagicTours"]
+
+# definitions, search programs and their proofs; compiled, because the programs are run
+[[lean_lib]]
+name = "MagicKnight"
+precompileModules = true
+
+# the runs of the programs and the two theorems; not compiled, so that a run is not repeated when a file is loaded
+[[lean_lib]]
+name = "MagicTours"
