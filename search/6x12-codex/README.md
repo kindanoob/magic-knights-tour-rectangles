@@ -11,7 +11,7 @@ Codex ran the full search twice with the same totals. Claude read the programs, 
 
 ## Run it
 
-Linux, with 1 GB of disk space:
+Linux, with 1 GB of disk space. On Windows (g++ from MinGW-w64) use Git Bash, because the output redirection of older PowerShell versions changes binary data. `join` stops if a list is damaged.
 
 ```
 g++ -O3 -march=native prefix.cpp -o prefix

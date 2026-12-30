@@ -1,4 +1,8 @@
 #include <bits/stdc++.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 using namespace std;
 // Tentative undirected paths. The index of a cell is 6*column+row.
 int degree[72],edgeTo[72][2],option[72][4],countOpt[72];
@@ -177,6 +181,9 @@ int main(int argc,char**argv){
         cerr<<"usage: prefix ENDS PART PARTS PERIOD   (the full lists: ENDS = 0, 1, 2 with 0 1 1)"<<endl;return 2;
     }
     maxEnds=x[0];
+#ifdef _WIN32
+    _setmode(_fileno(stdout),_O_BINARY);   // otherwise Windows changes every byte 10 in the list
+#endif
     for(int i=0;i<60;i++)for(int j=i+1;j<72;j++)
         if((j/6-i/6)*abs(i%6-j%6)==2)option[i][countOpt[i]++]=j;
     part=x[1];parts=x[2];period=x[3];

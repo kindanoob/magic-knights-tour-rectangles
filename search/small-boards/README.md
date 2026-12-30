@@ -16,7 +16,7 @@
 
 Claude wrote the programs without `codex` in the name, OpenAI Codex the other two. Why they cannot miss a tour is explained in [`SEARCHES.md`](../../SEARCHES.md).
 
-**Control.** On 4 × 18, `four_rows` and `codex_halves` both find 32 pairs of halves. These are the 16 tours that Awani Kumar counted in 2018.
+**Control.** On 4 × 18, `four_rows` and `codex_halves` both find 32 pairs of halves. Each can be walked in two directions, which gives 64 numbered boards, or 16 if reflected and rotated boards count as one. This is the number that Awani Kumar gave in 2018.
 
 ## Run it
 

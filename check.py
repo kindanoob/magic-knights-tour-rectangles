@@ -38,6 +38,9 @@ def main():
         return 2
     raw = open(sys.argv[1], 'rb').read()
     text = raw.decode('utf-16' if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else 'utf-8-sig')   # PowerShell may write UTF-16
+    if not all(x.isdecimal() for x in text.split()):
+        print('WRONG: the file must contain whole numbers only, separated by spaces')
+        return 1
     blocks = [b for b in text.replace('\r', '').split('\n\n') if b.strip()]
     answers = [check([[int(x) for x in line.split()] for line in b.splitlines() if line.strip()]) for b in blocks]
     for a in answers:

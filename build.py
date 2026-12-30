@@ -184,9 +184,8 @@ def closed(n):
     return board
 
 
-def is_closed_magic(board, n):
-    """Is the table a closed magic tour with exactly 6 rows and n columns?"""
-    m = 6
+def is_closed_magic(board, n, m=6):
+    """Is the table a closed magic tour with exactly m rows and n columns?"""
     if len(board) != m or any(len(row) != n for row in board):
         return False
     where = {board[r][c]: (r + 1, c + 1) for r in range(m) for c in range(n)}

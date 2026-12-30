@@ -10,11 +10,11 @@ Eight boards in `PROOF.md` are excluded by computer: 4 × 6, 4 × 8, …, 4 × 1
 
 **Dead ends.** Suppose that part of the tour is fixed and the rest has to be one path through all free cells. Then every free cell needs two neighbours among the free cells and the cells where the path has to go on. Only the last cell of the whole tour can do with one. If a cell has none, or too many cells have only one, the case can be dropped.
 
-Both searches with sums also use this: the numbers that are still missing in a line are different, and they must come from the numbers not yet used. So their sum lies between a smallest and a largest value. A case outside these limits can be dropped.
+All searches that use sums also use this: the numbers that are still missing in a line are different, and they must come from the numbers not yet used. So their sum lies between a smallest and a largest value. A case outside these limits can be dropped.
 
 ## 2. Four rows
 
-`four_rows.cpp` (by Claude) and `codex_halves.cpp` (by OpenAI Codex) use a special property of boards with four rows. Let *n* be even, *N* = 4*n*. Call the rows 1 and 4 **outer** and the rows 2 and 3 **inner**.
+`four_rows.cpp` (by Claude) and `codex_halves.cpp` (by OpenAI Codex) use a special property of boards with four rows. Let *n* be even, *N* = 4*n*. Call the rows 1 and 4 **outer** and the rows 2 and 3 **inner**. That a tour on four rows consists of two half-tours, joined by one move between the inner rows, was found by C. Flye Sainte-Marie in 1877, as [Jelliss writes](https://www.mayhematics.com/t/mg.htm). Jelliss used the half-tours in 2003 to exclude 4 × 6.
 
 **The tour falls into two halves.** A knight never moves from an outer cell to an outer cell. The 2*n* outer cells have together 4*n* − *e* moves of the tour, where *e* is the number of tour ends (0, 1 or 2) that are outer. All of these go to inner cells. The tour has 4*n* − 1 moves, so *e* − 1 moves join two inner cells.
 
@@ -33,7 +33,7 @@ The program keeps the walks with this last property, sorts them by a code of all
 
 `codex_halves.cpp` works with the actual cells and compares the complete row and column sums, without codes. The second half is a half of the same class, reflected top to bottom.
 
-**Control.** On 4 × 18 both programs find 32 pairs. They are 16 tours if reflected boards count as one, as in Kumar's list of 2018.
+**Control.** On 4 × 18 both programs find 32 pairs. Each pair can be walked in two directions, which gives 64 numbered boards. These are 16 tours if reflected and rotated boards count as one, as in Kumar's list of 2018.
 
 ## 3. Any small board
 

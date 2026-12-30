@@ -314,7 +314,9 @@ This proves Theorem 2. ∎
 
 ## Side result: closed magic tours on 10 × 12
 
-`tours/closed-10x12-a.txt` and `tours/closed-10x12-b.txt` are two different closed magic tours on 10 × 12. They were found by making closed 8 × 10 tours longer. The two starting tours are in the list of 8 × 10 tours by Günter Stertenbrink and Awani Kumar (lines 33 and 30).
+`tours/closed-10x12-a.txt` and `tours/closed-10x12-b.txt` are two different closed magic tours on 10 × 12. They were found by making closed 8 × 10 tours longer. The two starting tours are in the list of 8 × 10 tours by Günter Stertenbrink and Awani Kumar (lines 33 and 30). `prove_closed.py` checks that both are closed and magic, and that they stay different under reflections, rotation by 180°, walking backwards and another starting cell.
+
+Making a closed 8 × 10 tour longer was done before: Stertenbrink's list has 13 closed magic tours on 8 × 10 (lines 21 to 33), and in February 2020 George Jelliss made a closed magic 8 × 14 tour from one of them in a similar way. In February 2023 Stertenbrink posted a pattern for magic tours on 10 × (12 + 4*n*). Its first board, 10 × 12, is open.
 
 ## A question that stays open here
 
@@ -325,8 +327,8 @@ Which *m* × *n* boards have a **closed** magic knight's tour? Theorem 2 answers
 - George Jelliss, [Games and Puzzles Journal 25](https://www.mayhematics.com/j/gpj25.htm) (2003), Theorem 4: no magic tour if both sides are even and neither is divisible by 4. The proof in section 1 is a different one, close to Stertenbrink's.
 - George Jelliss, [Magic Knight Tours: general theory](https://www.mayhematics.com/t/mg.htm): the argument for boards with an odd side, credited to Maurice Kraitchik (L'Echiquier, 1926).
 - Günter Stertenbrink ("gsgs"), [forum post of 8 February 2023](https://www.chessproblem.net/viewtopic.php?t=1152): a short proof of Jelliss's Theorem 4 with the sums over four classes of cells.
-- George Jelliss, [Oblong Magic Knight Tours](https://www.mayhematics.com/t/mo.htm): the 12 × 14 tour (2011), extension of tours by "braids", Kumar's 44 magic tours on 4 × 20, and Kumar's closed 6 × 16 and 6 × 20 tours (2019).
+- George Jelliss, [Oblong Magic Knight Tours](https://www.mayhematics.com/t/mo.htm): the 12 × 14 tour (2011), extension of tours by "braids", Kumar's 44 magic tours on 4 × 20, the closed 8 × 14 tour (2020), and Kumar's closed 6 × 16 and 6 × 20 tours (2019).
 - Awani Kumar, [Studies in Tours of Knight on Rectangular Boards](https://arxiv.org/abs/1802.09340) (2018): the numbers of magic tours on 4 × *n* and 6 × *n* boards (Tables 1 and 2), the 16 tours on 4 × 18 (Figure 27) and the 8 tours on 6 × 12 (Figure 54).
 - Awani Kumar, articles in Echiquier Belge 781 (May–June 2026) and Best Problems 120 (October 2026, pages 960 and 962), attached in the forum topics [1200](https://www.chessproblem.net/viewtopic.php?t=1200) and [1229](https://www.chessproblem.net/viewtopic.php?t=1229): the questions about closed tours on 6 × 28 and 10 × 12.
-- Günter Stertenbrink, lists of 8 × 8, 8 × 10 and 12 × 12 tours at magictour.free.fr (files mkts, 8x10.txt and mkt12x12), and the forum topic [8x10 magic knight tours](https://www.chessproblem.net/viewtopic.php?t=1150).
+- Günter Stertenbrink, lists of 8 × 8, 8 × 10 and 12 × 12 tours at magictour.free.fr (files mkts, 8x10.txt and mkt12x12), and the forum topics [8x10 magic knight tours](https://www.chessproblem.net/viewtopic.php?t=1150) and [1158](https://www.chessproblem.net/viewtopic.php?t=1158) (post of 24 February 2023: pattern for 10 × (12 + 4*n*)).
 - Allen Schwenk, *Which Rectangular Chessboards Have a Knight's Tour?*, Mathematics Magazine 64 (1991), 325–332: the same question for closed tours without the sums.

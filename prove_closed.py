@@ -2,7 +2,7 @@
 """Check the facts behind Theorem 2 (PROOF.md, part 2). Every number is kept as a pair (p, q) that means p + q*j,
 where the board is 6 x n with n = 28 + 4j. It checks the starting boards, the places of the opened moves and of the new
 cells, the weights, and the sums as formulas in j. That old cells keep their weight, and the step from j to j + 1, are
-proved in words in PROOF.md."""
+proved in words in PROOF.md. At the end it checks the two closed 10 x 12 tours."""
 from build import STRIP, cuts, is_closed_magic, read_board
 
 facts = 0
@@ -70,6 +70,20 @@ fact(strip == [(a, 48) for a in (386, 386, 392, 380, 386, 386)], 'new part of th
 fact(all(6 * w + a == 722 for w, (a, b) in zip(row, strip)), 'every row grows by 6 * weight + new part = 722 + 96j')
 fact(all((n + 4) * (6 * n + 25) - n * (6 * n + 1) == 2 * (722 + 96 * j) for j in (0, 1, 2) for n in [28 + 4 * j]),
      'that is what the longer board needs (polynomials of degree 2 in j that agree at j = 0, 1, 2)')
-if facts != 28:
-    raise SystemExit('FALSE: %d facts checked instead of 28' % facts)
+
+
+def lines(board, up, left):
+    """The moves of the closed tour as pairs of cells, on the board reflected top to bottom (up) and left to right (left)."""
+    m, n = len(board), len(board[0])
+    where = {board[r][c]: (m - 1 - r if up else r, n - 1 - c if left else c) for r in range(m) for c in range(n)}
+    return {frozenset((where[k], where[k % (m * n) + 1])) for k in where}
+
+
+a, b = read_board('closed-10x12-a.txt'), read_board('closed-10x12-b.txt')
+fact(is_closed_magic(a, 12, 10), 'side result: closed-10x12-a.txt is a closed magic tour on 10 x 12')
+fact(is_closed_magic(b, 12, 10), 'side result: closed-10x12-b.txt is a closed magic tour on 10 x 12')
+fact(all(lines(a, 0, 0) != lines(b, u, v) for u in (0, 1) for v in (0, 1)),
+     'side result: they stay different under reflections, rotation by 180 degrees, reversal and another start')
+if facts != 31:
+    raise SystemExit('FALSE: %d facts checked instead of 31' % facts)
 print(facts, 'facts checked, all true')
