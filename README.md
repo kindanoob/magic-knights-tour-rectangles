@@ -1,5 +1,7 @@
 # Magic knight's tours on rectangles
 
+[![DOI](https://zenodo.org/badge/github/1517940500.svg)](https://doi.org/10.5281/zenodo.25788996)
+
 A knight visits every cell of a rectangular board once, and the cells are numbered in the order of the visits. The tour is **magic** if all rows have the same sum and all columns have the same sum. Diagonals do not count. It is **closed** if the knight can jump from the last cell back to the first.
 
 This repository answers two questions, with proofs, and gives a program that prints a tour for every board that has one.
